@@ -1,16 +1,16 @@
 # Student performance: early prediction and group reliability
 
-Can we identify students at risk of failing before any grades exist, and does the model catch failing students equally well in different groups?
+I wanted to know two things: can a model spot students at risk of failing before they have any grades, and does it work equally well for different groups of students?
 
-## Research question
+## The question
 
 Using only background information, how well can a model identify students who will fail Portuguese, and does the share of failing students it catches differ by sex, school or address type?
 
-- **Target:** a student is at risk when the final grade G3 is below $pass_mark out of 20.
-- **Main model:** uses no grades and no absences, because neither is known at the start of the year.
-- **Main group measure:** failure recall, the share of students who really failed that the model caught. A missed student gets no help, so this is treated as the more serious error.
+- Target: a student is at risk when the final grade G3 is below $pass_mark out of 20.
+- Main model: uses no grades and no absences, because neither is known at the start of the year.
+- Main group measure: failure recall, the share of students who really failed that the model caught. A missed student gets no help, so this is treated as the more serious error.
 
-## Main findings
+## What I found
 
 1. Background information helps, but only moderately. The chosen $model reached a macro F1 of $f1_background in cross-validation and $test_f1 on the test set, where it caught $test_caught of $test_failed failing students and raised $test_false_alarms false alarms.
 2. Earlier grades make the task much easier. Macro F1 rose from $f1_background to $f1_g1 with absences and G1, and to $f1_g2 with G2 as well.
@@ -30,12 +30,12 @@ The project uses the Portuguese-language course file from the UCI Student Perfor
 
 ## Method
 
-- **Split:** $test_share of students are held out as a stratified test set, with seed $seed.
-- **Features:** the main model uses $background_count background columns. Other feature sets are compared to show the effect of removing group columns and of adding absences, G1 and G2.
-- **Models:** two dummy models, logistic regression, random forest and gradient boosting. Trained models use balanced class weights. Settings were fixed in advance, not tuned.
-- **Preprocessing:** scaling and one-hot encoding sit inside a scikit-learn pipeline, so they are fitted only on the training part of each fold.
-- **Selection:** the model with the highest mean macro F1 in $folds-fold stratified cross-validation, repeated $repeats times on the training set.
-- **Group check:** recall with 95% Wilson intervals, and gaps with Newcombe intervals. Groups with fewer than $min_failures failing students are marked as too small.
+- Split: $test_share of students are held out as a stratified test set, with seed $seed.
+- Features: the main model uses $background_count background columns. Other feature sets are compared to show the effect of removing group columns and of adding absences, G1 and G2.
+- Models: two dummy models, logistic regression, random forest and gradient boosting. Trained models use balanced class weights. Settings were fixed in advance, not tuned.
+- Preprocessing: scaling and one-hot encoding sit inside a scikit-learn pipeline, so they are fitted only on the training part of each fold.
+- Selection: the model with the highest mean macro F1 in $folds-fold stratified cross-validation, repeated $repeats times on the training set.
+- Group check: recall with 95% Wilson intervals, and gaps with Newcombe intervals. Groups with fewer than $min_failures failing students are marked as too small.
 
 ### Why G1 and G2 need care
 
@@ -90,7 +90,7 @@ In the test set, $small_groups of $all_groups groups are marked as too small, so
 - Equal recall is only one definition of fairness.
 - This is a study project and should not be used to make decisions about real students.
 
-## How to run it
+## Run it
 
 Developed with Python 3.11.
 
@@ -113,9 +113,9 @@ The first command that needs the data downloads it. `src.run_all` recreates ever
 
 ## Credits
 
-- **Idea:** predicting school performance from student background and earlier grades, from Cortez and Silva (2008).
-- **Data:** the UCI Student Performance dataset by Paulo Cortez, used unchanged under CC BY 4.0.
-- **Code:** completely new. It was written from scratch for this project's own question about reliability across student groups, and no code was copied from other projects.
+- Idea: predicting school performance from student background and earlier grades, from Cortez and Silva (2008).
+- Data: the UCI Student Performance dataset by Paulo Cortez, used unchanged under CC BY 4.0.
+- Code: written for this project. No code comes from other projects.
 
 ## References
 

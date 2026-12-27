@@ -1,16 +1,16 @@
 # Student performance: early prediction and group reliability
 
-Can we identify students at risk of failing before any grades exist, and does the model catch failing students equally well in different groups?
+I wanted to know two things: can a model spot students at risk of failing before they have any grades, and does it work equally well for different groups of students?
 
-## Research question
+## The question
 
 Using only background information, how well can a model identify students who will fail Portuguese, and does the share of failing students it catches differ by sex, school or address type?
 
-- **Target:** a student is at risk when the final grade G3 is below 10 out of 20.
-- **Main model:** uses no grades and no absences, because neither is known at the start of the year.
-- **Main group measure:** failure recall, the share of students who really failed that the model caught. A missed student gets no help, so this is treated as the more serious error.
+- Target: a student is at risk when the final grade G3 is below 10 out of 20.
+- Main model: uses no grades and no absences, because neither is known at the start of the year.
+- Main group measure: failure recall, the share of students who really failed that the model caught. A missed student gets no help, so this is treated as the more serious error.
 
-## Main findings
+## What I found
 
 1. Background information helps, but only moderately. The chosen random forest reached a macro F1 of 0.71 in cross-validation and 0.70 on the test set, where it caught 16 of 25 failing students and raised 21 false alarms.
 2. Earlier grades make the task much easier. Macro F1 rose from 0.71 to 0.80 with absences and G1, and to 0.85 with G2 as well.
@@ -30,12 +30,12 @@ The project uses the Portuguese-language course file from the UCI Student Perfor
 
 ## Method
 
-- **Split:** 25% of students are held out as a stratified test set, with seed 42.
-- **Features:** the main model uses 29 background columns. Other feature sets are compared to show the effect of removing group columns and of adding absences, G1 and G2.
-- **Models:** two dummy models, logistic regression, random forest and gradient boosting. Trained models use balanced class weights. Settings were fixed in advance, not tuned.
-- **Preprocessing:** scaling and one-hot encoding sit inside a scikit-learn pipeline, so they are fitted only on the training part of each fold.
-- **Selection:** the model with the highest mean macro F1 in 5-fold stratified cross-validation, repeated 10 times on the training set.
-- **Group check:** recall with 95% Wilson intervals, and gaps with Newcombe intervals. Groups with fewer than 30 failing students are marked as too small.
+- Split: 25% of students are held out as a stratified test set, with seed 42.
+- Features: the main model uses 29 background columns. Other feature sets are compared to show the effect of removing group columns and of adding absences, G1 and G2.
+- Models: two dummy models, logistic regression, random forest and gradient boosting. Trained models use balanced class weights. Settings were fixed in advance, not tuned.
+- Preprocessing: scaling and one-hot encoding sit inside a scikit-learn pipeline, so they are fitted only on the training part of each fold.
+- Selection: the model with the highest mean macro F1 in 5-fold stratified cross-validation, repeated 10 times on the training set.
+- Group check: recall with 95% Wilson intervals, and gaps with Newcombe intervals. Groups with fewer than 30 failing students are marked as too small.
 
 ### Why G1 and G2 need care
 
@@ -125,7 +125,7 @@ In the test set, 6 of 6 groups are marked as too small, so those rows should not
 - Equal recall is only one definition of fairness.
 - This is a study project and should not be used to make decisions about real students.
 
-## How to run it
+## Run it
 
 Developed with Python 3.11.
 
@@ -148,9 +148,9 @@ The first command that needs the data downloads it. `src.run_all` recreates ever
 
 ## Credits
 
-- **Idea:** predicting school performance from student background and earlier grades, from Cortez and Silva (2008).
-- **Data:** the UCI Student Performance dataset by Paulo Cortez, used unchanged under CC BY 4.0.
-- **Code:** completely new. It was written from scratch for this project's own question about reliability across student groups, and no code was copied from other projects.
+- Idea: predicting school performance from student background and earlier grades, from Cortez and Silva (2008).
+- Data: the UCI Student Performance dataset by Paulo Cortez, used unchanged under CC BY 4.0.
+- Code: written for this project. No code comes from other projects.
 
 ## References
 
